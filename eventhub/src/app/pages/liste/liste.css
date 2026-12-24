@@ -1,0 +1,6 @@
+/* Responsive sans media query : autant de colonnes de 17rem que la largeur le permet. */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
+}

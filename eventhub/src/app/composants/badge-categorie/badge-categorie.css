@@ -1,0 +1,24 @@
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.65rem;
+  border-radius: 1rem;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.atelier {
+  background: #2b4acb;
+}
+
+.conference {
+  background: #7a3a9a;
+}
+
+.competition {
+  background: #b0431a;
+}
+
+.sortie {
+  background: #1b6e45;
+}

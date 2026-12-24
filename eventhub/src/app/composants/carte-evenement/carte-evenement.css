@@ -1,0 +1,79 @@
+.carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  box-sizing: border-box; /* le padding est compris dans les 100 % de hauteur */
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid var(--ligne);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.carte:hover {
+  border-color: var(--accent);
+}
+
+.carte.termine {
+  background: #e8eaef;
+  filter: grayscale(1);
+}
+
+.entete {
+  display: flex;
+  justify-content: space-between;
+}
+
+h2 {
+  margin: 0.35rem 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Étend la zone cliquable du lien à toute la carte. */
+h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+p {
+  margin: 0;
+  color: var(--encre-douce);
+}
+
+p:last-of-type {
+  margin-bottom: 0.75rem;
+}
+
+/* Le bouton passe au-dessus du lien étendu, sinon il serait incliquable. */
+button {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e9edfb;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}

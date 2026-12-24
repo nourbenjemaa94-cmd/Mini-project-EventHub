@@ -1,7 +1,11 @@
 import { Routes } from '@angular/router';
+import { Liste } from './pages/liste/liste';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'evenements' },
+
+  // Seule page chargée directement.
+  { path: 'evenements', title: 'Événements – EventHub', component: Liste },
 
   // La route joker accepte tout : elle doit rester la DERNIÈRE.
   {

@@ -1,0 +1,21 @@
+<article class="carte" [class.termine]="termine()">
+  <div class="entete">
+    <app-badge-categorie [categorie]="evenement().categorie" />
+    @if (termine()) {
+      <strong>Terminé</strong>
+    }
+  </div>
+
+  <h2>
+    <a [routerLink]="['/evenements', evenement().id]">{{ evenement().titre }}</a>
+  </h2>
+
+  <p>{{ evenement().club }}</p>
+  <p>{{ evenement().date | date: 'EEE d MMM y, HH:mm' }}</p>
+  <p>{{ evenement().lieu }}</p>
+  <p>{{ evenement().gratuit ? 'Gratuit' : 'Payant' }}</p>
+
+  <button type="button" (click)="basculerFavori.emit(evenement().id)">
+    {{ favori() ? '★ Retirer des favoris' : '☆ Ajouter aux favoris' }}
+  </button>
+</article>
