@@ -25,6 +25,13 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./pages/reservation/reservation').then((m) => m.Reservation),
   },
+  {
+    path: 'mes-reservations',
+    title: 'Mes réservations – EventHub',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/mes-reservations/mes-reservations').then((m) => m.MesReservations),
+  },
 
   // La route joker accepte tout : elle doit rester la DERNIÈRE.
   {
