@@ -1,0 +1,59 @@
+.formulaire {
+  display: grid;
+  gap: 1rem;
+  box-sizing: border-box;
+  max-width: 34rem;
+  padding: 1.5rem;
+  border: 1px solid var(--ligne);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.champ {
+  display: grid;
+  gap: 0.3rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #8a94a8;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+/* Angular ajoute lui-même les classes ng-invalid et ng-touched. */
+input.ng-invalid.ng-touched {
+  border-color: #b3261e;
+}
+
+.erreur {
+  margin: 0;
+  color: #b3261e;
+  font-size: 0.9rem;
+}
+
+.bouton {
+  justify-self: start;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+input:focus-visible,
+.bouton:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}

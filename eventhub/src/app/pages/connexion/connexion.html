@@ -1,0 +1,35 @@
+<h1>Connexion</h1>
+
+@let email = formulaire.controls.email;
+@let motDePasse = formulaire.controls.motDePasse;
+
+<form class="formulaire" [formGroup]="formulaire" (ngSubmit)="seConnecter()">
+  <div class="champ">
+    <label for="email">E-mail</label>
+    <input id="email" type="email" formControlName="email" autocomplete="username" />
+    @if (email.touched && email.hasError('required')) {
+      <p class="erreur">L’e-mail est obligatoire.</p>
+    } @else if (email.touched && email.hasError('email')) {
+      <p class="erreur">L’e-mail n’est pas valide.</p>
+    }
+  </div>
+
+  <div class="champ">
+    <label for="motDePasse">Mot de passe</label>
+    <input
+      id="motDePasse"
+      type="password"
+      formControlName="motDePasse"
+      autocomplete="current-password"
+    />
+    @if (motDePasse.touched && motDePasse.hasError('required')) {
+      <p class="erreur">Le mot de passe est obligatoire.</p>
+    }
+  </div>
+
+  @if (echec()) {
+    <p class="erreur" role="alert">E-mail ou mot de passe incorrect.</p>
+  }
+
+  <button type="submit" class="bouton">Se connecter</button>
+</form>
