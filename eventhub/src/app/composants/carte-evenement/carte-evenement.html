@@ -14,6 +14,7 @@
   <p>{{ evenement().date | date: 'EEE d MMM y, HH:mm' }}</p>
   <p>{{ evenement().lieu }}</p>
   <p>{{ evenement().gratuit ? 'Gratuit' : 'Payant' }}</p>
+  <p>{{ restantes() | etatPlaces }}</p>
 
   <button type="button" (click)="basculerFavori.emit(evenement().id)">
     {{ favori() ? '★ Retirer des favoris' : '☆ Ajouter aux favoris' }}

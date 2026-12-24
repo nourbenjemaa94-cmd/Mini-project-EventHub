@@ -1,0 +1,26 @@
+<div class="barre" role="search">
+  <div class="champ">
+    <label for="recherche">Rechercher</label>
+    <input id="recherche" type="search" placeholder="Titre ou club" [(ngModel)]="recherche" />
+  </div>
+
+  <div class="champ">
+    <label for="categorie">Catégorie</label>
+    <select id="categorie" [(ngModel)]="categorie">
+      <option value="toutes">Toutes</option>
+      <option value="atelier">Atelier</option>
+      <option value="conference">Conférence</option>
+      <option value="competition">Compétition</option>
+      <option value="sortie">Sortie</option>
+    </select>
+  </div>
+
+  <div class="champ">
+    <label for="tri">Trier par</label>
+    <select id="tri" [(ngModel)]="tri">
+      <option value="date-asc">Date (croissante)</option>
+      <option value="date-desc">Date (décroissante)</option>
+      <option value="places">Places restantes</option>
+    </select>
+  </div>
+</div>
