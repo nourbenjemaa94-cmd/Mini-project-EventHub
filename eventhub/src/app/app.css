@@ -1,0 +1,28 @@
+/* Les variables définies ici sont héritées par tous les composants enfants. */
+:host {
+  --encre: #17233a;
+  --encre-douce: #56617a;
+  --fond: #f5f6fa;
+  --surface: #ffffff;
+  --ligne: #dde1ea;
+  --accent: #2b4acb;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--fond);
+  color: var(--encre);
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  flex: 1;
+  width: min(100% - 2rem, 72rem);
+  margin: 2rem auto;
+}
+
+.attente-pied {
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
