@@ -40,6 +40,11 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/nouvel-evenement/nouvel-evenement').then((m) => m.NouvelEvenement),
   },
+  {
+    path: 'inscription',
+    title: 'Inscription – EventHub',
+    loadComponent: () => import('./pages/inscription/inscription').then((m) => m.Inscription),
+  },
 
   // La route joker accepte tout : elle doit rester la DERNIÈRE.
   {

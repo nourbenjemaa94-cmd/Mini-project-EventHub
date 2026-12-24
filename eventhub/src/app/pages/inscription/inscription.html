@@ -1,0 +1,42 @@
+<h1>Créer un compte étudiant</h1>
+
+@let nom = formulaire.controls.nom;
+@let email = formulaire.controls.email;
+@let motDePasse = formulaire.controls.motDePasse;
+
+<form class="formulaire" [formGroup]="formulaire" (ngSubmit)="sInscrire()">
+  <div class="champ">
+    <label for="nom">Nom complet</label>
+    <input id="nom" formControlName="nom" autocomplete="name" />
+    @if (nom.touched && nom.invalid) {
+      <p class="erreur">Saisissez au moins un prénom et un nom.</p>
+    }
+  </div>
+
+  <div class="champ">
+    <label for="email">E-mail</label>
+    <input id="email" type="email" formControlName="email" autocomplete="username" />
+    @if (email.touched && email.invalid) {
+      <p class="erreur">Saisissez un e-mail valide.</p>
+    }
+  </div>
+
+  <div class="champ">
+    <label for="motDePasse">Mot de passe</label>
+    <input
+      id="motDePasse"
+      type="password"
+      formControlName="motDePasse"
+      autocomplete="new-password"
+    />
+    @if (motDePasse.touched && motDePasse.invalid) {
+      <p class="erreur">Le mot de passe doit contenir au moins 8 caractères.</p>
+    }
+  </div>
+
+  @if (emailDejaUtilise()) {
+    <p class="erreur" role="alert">Un compte existe déjà avec cet e-mail.</p>
+  }
+
+  <button type="submit" class="bouton">Créer mon compte</button>
+</form>

@@ -52,6 +52,11 @@ input.ng-invalid.ng-touched {
   cursor: pointer;
 }
 
+a {
+  color: var(--accent);
+}
+
+a:focus-visible,
 input:focus-visible,
 .bouton:focus-visible {
   outline: 3px solid var(--accent);
