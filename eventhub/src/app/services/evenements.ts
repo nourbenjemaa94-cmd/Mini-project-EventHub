@@ -1,12 +1,29 @@
-import { Injectable, signal } from '@angular/core';
+import { effect, Injectable, signal } from '@angular/core';
 import { EVENEMENTS_INITIAUX } from '../donnees/evenements';
 import { Evenement } from '../modeles/evenement';
+
+const CLE = 'eventhub.evenements';
 
 @Injectable({ providedIn: 'root' })
 export class Evenements {
   // Privé et modifiable ici ; public et en lecture seule pour les composants.
-  private readonly _liste = signal<Evenement[]>(EVENEMENTS_INITIAUX);
+  private readonly _liste = signal<Evenement[]>(this.charger());
   readonly liste = this._liste.asReadonly();
+
+  // S'exécute une première fois, puis à chaque changement du signal lu.
+  private readonly sauvegarde = effect(() =>
+    localStorage.setItem(CLE, JSON.stringify(this._liste())),
+  );
+
+  private charger(): Evenement[] {
+    const texte = localStorage.getItem(CLE);
+    if (!texte) {
+      return EVENEMENTS_INITIAUX;
+    }
+    // JSON transforme les dates en texte : on reconstruit de vrais objets Date.
+    const evenements: Evenement[] = JSON.parse(texte);
+    return evenements.map((e) => ({ ...e, date: new Date(e.date) }));
+  }
 
   parId(id: number): Evenement | undefined {
     return this._liste().find((e) => e.id === id);

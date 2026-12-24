@@ -1,7 +1,9 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import { Reservation } from '../modeles/reservation';
 import { Evenements } from './evenements';
 import { Session } from './session';
+
+const CLE = 'eventhub.reservations';
 
 @Injectable({ providedIn: 'root' })
 export class Reservations {
@@ -9,7 +11,12 @@ export class Reservations {
   private readonly evenements = inject(Evenements);
 
   // Contient les réservations de TOUS les utilisateurs : reste privé.
-  private readonly _liste = signal<Reservation[]>([]);
+  private readonly _liste = signal<Reservation[]>(this.charger());
+
+  // S'exécute une première fois, puis à chaque changement du signal lu.
+  private readonly sauvegarde = effect(() =>
+    localStorage.setItem(CLE, JSON.stringify(this._liste())),
+  );
 
   /** Réservations de l'utilisateur connecté uniquement. */
   readonly mesReservations = computed(() => {
@@ -18,6 +25,12 @@ export class Reservations {
   });
 
   readonly nombre = computed(() => this.mesReservations().length);
+
+  private charger(): Reservation[] {
+    // JSON transforme les dates en texte : on reconstruit de vrais objets Date.
+    const reservations: Reservation[] = JSON.parse(localStorage.getItem(CLE) ?? '[]');
+    return reservations.map((r) => ({ ...r, dateReservation: new Date(r.dateReservation) }));
+  }
 
   dejaInscrit(evenementId: number): boolean {
     return this.mesReservations().some((r) => r.evenementId === evenementId);
