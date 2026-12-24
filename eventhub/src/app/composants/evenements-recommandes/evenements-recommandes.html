@@ -1,0 +1,10 @@
+<ul>
+  @for (e of recommandes(); track e.id) {
+    <li>
+      <a [routerLink]="['/evenements', e.id]">{{ e.titre }}</a>
+      · {{ e.date | date: 'd MMM y' }}
+    </li>
+  } @empty {
+    <li>Aucune recommandation pour cet événement.</li>
+  }
+</ul>

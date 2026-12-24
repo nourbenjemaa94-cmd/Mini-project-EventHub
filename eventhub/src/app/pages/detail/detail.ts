@@ -2,13 +2,14 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input, numberAttribute } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BadgeCategorie } from '../../composants/badge-categorie/badge-categorie';
+import { EvenementsRecommandes } from '../../composants/evenements-recommandes/evenements-recommandes';
 import { EtatPlaces } from '../../pipes/etat-places';
 import { Evenements } from '../../services/evenements';
 import { Reservations } from '../../services/reservations';
 
 @Component({
   selector: 'app-detail',
-  imports: [DatePipe, RouterLink, BadgeCategorie, EtatPlaces],
+  imports: [DatePipe, RouterLink, BadgeCategorie, EtatPlaces, EvenementsRecommandes],
   templateUrl: './detail.html',
   styleUrl: './detail.css',
 })
