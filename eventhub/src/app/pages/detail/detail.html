@@ -1,0 +1,48 @@
+@if (evenement(); as e) {
+  <a routerLink="/evenements">← Tous les événements</a>
+
+  <article>
+    <app-badge-categorie [categorie]="e.categorie" />
+    <h1>{{ e.titre }}</h1>
+    <p>{{ e.description }}</p>
+
+    <dl>
+      <dt>Club</dt>
+      <dd>{{ e.club }}</dd>
+      <dt>Date</dt>
+      <dd>{{ e.date | date: 'EEEE d MMMM y, HH:mm' }}</dd>
+      <dt>Lieu</dt>
+      <dd>{{ e.lieu }}</dd>
+      <dt>Tarif</dt>
+      <dd>{{ e.gratuit ? 'Gratuit' : 'Payant' }}</dd>
+    </dl>
+
+    <p>
+      {{ e.placesReservees }} / {{ e.capacite }} places réservées ·
+      <strong>{{ restantes() | etatPlaces }}</strong>
+    </p>
+    <div
+      class="jauge"
+      role="progressbar"
+      aria-label="Taux de remplissage"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      [attr.aria-valuenow]="remplissage()"
+    >
+      <div [style.width.%]="remplissage()"></div>
+    </div>
+
+    @if (dejaInscrit()) {
+      <p class="message succes">Vous êtes déjà inscrit</p>
+    } @else if (termine()) {
+      <p class="message">Cet événement est terminé.</p>
+    } @else if (restantes() <= 0) {
+      <p class="message">Cet événement est complet.</p>
+    } @else {
+      <a class="bouton" [routerLink]="['/evenements', e.id, 'reserver']">Réserver</a>
+    }
+  </article>
+} @else {
+  <h1>Événement introuvable</h1>
+  <a class="bouton" routerLink="/evenements">Retour à la liste</a>
+}

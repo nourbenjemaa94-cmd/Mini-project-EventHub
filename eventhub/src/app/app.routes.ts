@@ -7,6 +7,13 @@ export const routes: Routes = [
   // Seule page chargée directement.
   { path: 'evenements', title: 'Événements – EventHub', component: Liste },
 
+  // Toutes les autres pages sont chargées à la demande (lazy loading).
+  {
+    path: 'evenements/:id',
+    title: 'Détail – EventHub',
+    loadComponent: () => import('./pages/detail/detail').then((m) => m.Detail),
+  },
+
   // La route joker accepte tout : elle doit rester la DERNIÈRE.
   {
     path: '**',
