@@ -1,0 +1,77 @@
+<h1>Nouvel événement</h1>
+
+@let titre = formulaire.controls.titre;
+@let description = formulaire.controls.description;
+@let club = formulaire.controls.club;
+@let lieu = formulaire.controls.lieu;
+@let date = formulaire.controls.date;
+@let capacite = formulaire.controls.capacite;
+
+<form class="formulaire" [formGroup]="formulaire" (ngSubmit)="publier()">
+  <div class="champ">
+    <label for="titre">Titre</label>
+    <input id="titre" formControlName="titre" />
+    @if (titre.touched && titre.invalid) {
+      <p class="erreur">Le titre doit contenir entre 5 et 60 caractères.</p>
+    }
+  </div>
+
+  <div class="champ">
+    <label for="description">Description</label>
+    <textarea id="description" rows="4" formControlName="description"></textarea>
+    @if (description.touched && description.invalid) {
+      <p class="erreur">La description doit contenir au moins 20 caractères.</p>
+    }
+  </div>
+
+  <div class="champ">
+    <label for="categorie">Catégorie</label>
+    <select id="categorie" formControlName="categorie">
+      <option value="atelier">Atelier</option>
+      <option value="conference">Conférence</option>
+      <option value="competition">Compétition</option>
+      <option value="sortie">Sortie</option>
+    </select>
+  </div>
+
+  <div class="champ">
+    <label for="club">Club</label>
+    <input id="club" formControlName="club" />
+    @if (club.touched && club.invalid) {
+      <p class="erreur">Le club est obligatoire.</p>
+    }
+  </div>
+
+  <div class="champ">
+    <label for="lieu">Lieu</label>
+    <input id="lieu" formControlName="lieu" />
+    @if (lieu.touched && lieu.invalid) {
+      <p class="erreur">Le lieu est obligatoire.</p>
+    }
+  </div>
+
+  <div class="champ">
+    <label for="date">Date et heure</label>
+    <input id="date" type="datetime-local" formControlName="date" />
+    @if (date.touched && date.hasError('required')) {
+      <p class="erreur">La date et l’heure sont obligatoires.</p>
+    } @else if (date.touched && date.hasError('dateFuture')) {
+      <p class="erreur">La date doit être dans le futur.</p>
+    }
+  </div>
+
+  <div class="champ">
+    <label for="capacite">Capacité</label>
+    <input id="capacite" type="number" min="5" formControlName="capacite" />
+    @if (capacite.touched && capacite.invalid) {
+      <p class="erreur">La capacité doit être un nombre entier d’au moins 5.</p>
+    }
+  </div>
+
+  <div class="case">
+    <input id="gratuit" type="checkbox" formControlName="gratuit" />
+    <label for="gratuit">Événement gratuit</label>
+  </div>
+
+  <button type="submit" class="bouton" [disabled]="formulaire.invalid">Publier</button>
+</form>

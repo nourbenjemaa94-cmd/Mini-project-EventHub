@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './guards/auth-guard';
+import { organisateurGuard } from './guards/organisateur-guard';
 import { Liste } from './pages/liste/liste';
 
 export const routes: Routes = [
@@ -31,6 +32,13 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/mes-reservations/mes-reservations').then((m) => m.MesReservations),
+  },
+  {
+    path: 'organisateur/nouveau',
+    title: 'Nouvel événement – EventHub',
+    canActivate: [authGuard, organisateurGuard],
+    loadComponent: () =>
+      import('./pages/nouvel-evenement/nouvel-evenement').then((m) => m.NouvelEvenement),
   },
 
   // La route joker accepte tout : elle doit rester la DERNIÈRE.
